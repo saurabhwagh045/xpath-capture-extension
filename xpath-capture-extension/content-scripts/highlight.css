@@ -1,0 +1,78 @@
+/* Highlight overlay styles */
+#xpath-capture-overlay {
+  position: absolute;
+  border: 3px solid #667eea;
+  background: rgba(102, 126, 234, 0.1);
+  pointer-events: none;
+  z-index: 999999;
+  display: none;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3);
+  transition: all 0.1s ease-out;
+}
+
+/* Pulse animation for overlay */
+@keyframes pulse-border {
+  0%, 100% {
+    border-color: #667eea;
+    box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3);
+  }
+  50% {
+    border-color: #764ba2;
+    box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.4);
+  }
+}
+
+#xpath-capture-overlay.active {
+  animation: pulse-border 1.5s infinite;
+}
+
+/* Tooltip for element info */
+.xpath-tooltip {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: monospace;
+  z-index: 1000000;
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.xpath-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 20px;
+  border: 6px solid transparent;
+  border-top-color: rgba(0, 0, 0, 0.9);
+}
+
+/* Capturing mode cursor */
+body.xpath-capturing {
+  cursor: crosshair !important;
+}
+
+body.xpath-capturing * {
+  cursor: crosshair !important;
+}
+
+/* Element being captured */
+.xpath-element-selected {
+  outline: 3px solid #28a745 !important;
+  outline-offset: 2px;
+  background: rgba(40, 167, 69, 0.1) !important;
+}
+
+/* Prevent selection during capture */
+body.xpath-capturing * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}

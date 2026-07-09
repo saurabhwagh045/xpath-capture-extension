@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XPath Capture Tool</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎯 XPath Capture Tool</h1>
+      <button id="minimizeBtn" class="icon-btn" title="Minimize">_</button>
+    </header>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+      <button id="startCaptureBtn" class="btn btn-primary">
+        <span class="icon">📍</span> Start Capture
+      </button>
+      <button id="stopCaptureBtn" class="btn btn-secondary" disabled>
+        <span class="icon">⏹️</span> Stop Capture
+      </button>
+    </div>
+
+    <!-- Status Indicator -->
+    <div id="statusIndicator" class="status-indicator">
+      <span class="status-dot"></span>
+      <span id="statusText">Ready</span>
+    </div>
+
+    <!-- Captured Element Display -->
+    <div id="captureDisplay" class="capture-display" style="display: none;">
+      <h3>Captured Element</h3>
+      
+      <div class="info-group">
+        <label>Element Type:</label>
+        <span id="elementType" class="info-value"></span>
+      </div>
+
+      <div class="info-group">
+        <label>XPath:</label>
+        <div class="xpath-display">
+          <code id="xpathValue"></code>
+          <button id="copyXpathBtn" class="copy-btn" title="Copy XPath">📋</button>
+        </div>
+      </div>
+
+      <div class="info-group">
+        <label>CSS Selector:</label>
+        <div class="xpath-display">
+          <code id="cssValue"></code>
+          <button id="copyCssBtn" class="copy-btn" title="Copy CSS">📋</button>
+        </div>
+      </div>
+
+      <div class="info-group">
+        <label>Fallback XPath:</label>
+        <div class="xpath-display">
+          <code id="fallbackValue"></code>
+          <button id="copyFallbackBtn" class="copy-btn" title="Copy Fallback">📋</button>
+        </div>
+      </div>
+
+      <div class="info-group">
+        <label>Match Count:</label>
+        <span id="matchCount" class="info-value"></span>
+      </div>
+
+      <div class="info-group">
+        <label>Page URL:</label>
+        <span id="pageUrl" class="info-value small"></span>
+      </div>
+
+      <!-- Save Form -->
+      <div class="save-form">
+        <label for="locatorName">Locator Name:</label>
+        <input type="text" id="locatorName" placeholder="e.g., login_button" />
+        <div id="nameError" class="error-message"></div>
+        <button id="saveBtn" class="btn btn-success">💾 Save Locator</button>
+      </div>
+    </div>
+
+    <!-- Saved Locators List -->
+    <div class="saved-locators">
+      <div class="section-header">
+        <h3>Saved Locators (<span id="locatorCount">0</span>)</h3>
+        <div class="section-actions">
+          <button id="clearAllBtn" class="btn btn-danger-small">🗑️ Clear All</button>
+          <button id="downloadBtn" class="btn btn-success-small">⬇️ Download JSON</button>
+        </div>
+      </div>
+      
+      <div id="locatorsList" class="locators-list"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
